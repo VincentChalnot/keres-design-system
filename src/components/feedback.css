@@ -69,8 +69,11 @@
         @apply flex;
     }
 
+    /* A plain scrim, no backdrop-filter: the blur of a backdrop dies in Chromium as soon as something inside the modal
+       is composited on its own (the card's pop animation, the buttons' filter transition), so it flashed on opening
+       and on a quick hover from one button to the next. 3px under a 75 % black scrim was hardly visible anyway. */
     .modal__backdrop {
-        @apply absolute inset-0 bg-black/75 backdrop-blur-[3px];
+        @apply absolute inset-0 bg-black/75;
     }
 
     .modal__card {
