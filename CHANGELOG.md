@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.8.2 - 2026-10-25
 - **Modals**: `.modal__backdrop` no longer blurs what is behind it (`backdrop-filter` removed, the 75 % black scrim stays). The blur flashed for ~0.1 s when a modal opened and again when the pointer moved quickly between two buttons of the modal (Chromium drops a backdrop-filter when siblings are composited by their own animation/transition); it was never steady anyway.
+
+## 0.8.1 - 2026-10-23
+- **Surfaces**: `.bot-card__avatar` border 2px -> 4px.
 
 ## 0.8.0 - 2026-10-14
 - **Buttons**: grunge texture overlay (`styleguide/images/scratches-texture-seamless-2011.webp`, served from `/images/`) on every `.btn` except `--text`/`--static`, drawn on `::after` with a blend mode per fill (screen on dark, soft-light on coloured, multiply on `--light`) and a per-variant flip so neighbours differ. Tune with `--btn-grunge-opacity` / `--btn-grunge-blend` / `--grunge-flip`, opt out with `.btn--no-grunge` (or `--btn-grunge-opacity: 0`). Skipped while `.is-loading`.
