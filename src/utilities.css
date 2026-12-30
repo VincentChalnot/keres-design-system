@@ -1,13 +1,11 @@
-@layer utilities {
-    .text-balance {
-        text-wrap: balance;
-    }
+.text-balance {
+    text-wrap: balance;
+}
 
-    .tabular {
-        font-variant-numeric: tabular-nums;
-    }
+.tabular {
+    font-variant-numeric: tabular-nums;
+}
 
-    .overflow-wrap-anywhere {
-        overflow-wrap: anywhere;
-    }
+.overflow-wrap-anywhere {
+    overflow-wrap: anywhere;
 }
