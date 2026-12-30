@@ -35,7 +35,8 @@
 
 /* White pieces sit on the board's dark tile colour, Black ones on the light one: both read well. */
 .board-editor__tool {
-    @apply cursor-pointer rounded-[4px] border-2 border-transparent bg-tile-dark p-[0.2rem] leading-[0] text-inherit;
+    @apply cursor-pointer rounded-[4px] border-2 border-transparent bg-tile-dark p-[0.2rem] text-inherit;
+    line-height: 0;
 }
 
 .board-editor__tool svg {
@@ -52,6 +53,7 @@
 }
 
 .board-editor__tool--eraser {
-    @apply inline-flex items-center gap-1.5 bg-transparent px-3 py-1.5 leading-tight;
+    @apply inline-flex items-center gap-1.5 bg-transparent px-3 py-1.5;
+    line-height: 1.25;
     border-color: var(--k-game-border);
 }

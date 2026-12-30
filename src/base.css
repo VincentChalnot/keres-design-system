@@ -1,3 +1,16 @@
+/* Defaults of the Tailwind 3 reset that the Tailwind 4 one dropped. Low specificity: `cursor-*` must win. */
+button, [role="button"] {
+    cursor: pointer;
+}
+
+:disabled {
+    cursor: default;
+}
+
+option {
+    padding: revert;
+}
+
 @font-face {
     font-family: 'Carolingia';
     src: url('/fonts/carolingia.ttf') format('truetype');
@@ -33,7 +46,8 @@ html {
 }
 
 body {
-    @apply min-h-screen text-[1.1rem] leading-normal;
+    @apply min-h-screen text-[1.1rem];
+    line-height: 1.5;
 }
 
 /* h1 is the hero / landing title; page titles use .page-title */
@@ -94,7 +108,7 @@ li {
 }
 
 :focus-visible {
-    @apply outline outline-2 outline-offset-2 outline-primary;
+    @apply outline-2 outline-offset-2 outline-primary;
 }
 
 [hidden] {
@@ -103,4 +117,10 @@ li {
 
 img, svg {
     @apply max-w-full;
+}
+
+/* Panels, badges, alerts and buttons are bevelled rather than rounded, also when a template uses a `rounded-*`
+   utility directly (not `rounded-full`). In `@apply`, add `bevel` next to `rounded-*`: this rule does not follow it there. */
+.rounded, .rounded-sm, .rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl, .rounded-game {
+    corner-shape: bevel;
 }

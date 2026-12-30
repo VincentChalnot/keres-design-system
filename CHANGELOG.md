@@ -1,5 +1,29 @@
 # Changelog
 
+## Unreleased
+**Breaking: Tailwind 4** (was 3.4). No class was renamed and nothing should look different. To upgrade:
+- Install `tailwindcss` 4 with `@tailwindcss/vite`, `@tailwindcss/postcss` or `@tailwindcss/cli`; remove `autoprefixer` and
+  `postcss-import`.
+- **Removed**: `tailwind.preset.js` (and the package's `.` / `./tailwind.preset` JS exports). The theme is now CSS
+  (`src/theme.css`), loaded by `keres.css`. Delete `tailwind.config.js`; declare your templates with `@source` next to the
+  `@import` (automatic detection is off).
+- `@apply` no longer accepts component classes (`btn`, `edged`, `eyebrow`…), and `@apply rounded-*` no longer brings the
+  bevel: write `rounded-md bevel`.
+- A `leading-*` utility now also wins over the line height of a later `text-*` one (`leading-snug lg:text-lg`), and
+  `space-*` / `divide-*` no longer beat element rules such as `li { margin-bottom }`: prefer `gap-*`.
+- Browsers: Safari 16.4, Chrome 111, Firefox 128 (the tokens already asked for as much).
+
+Added
+- The npm package now contains the compiled sheet, `dist/keres.css` and `dist/keres.min.css`, for sites that do not run
+  Tailwind. Its utilities are a fixed list, see the README.
+- The images the CSS refers to (`styleguide/images/pieces`, the button texture) are in the package, exported as `./images/*`.
+
+Changed
+- `tailwindcss` and `@tailwindcss/typography` are optional peer dependencies.
+- Kept from Tailwind 3: fixed line heights of `text-xs` … `text-4xl`, `hover:` on touch screens, pointer cursor on buttons.
+- Safari: the text of date fields is vertically centred (Tailwind 4 reset).
+- Built and published with Node 26.
+
 ## 0.8.2 - 2026-10-25
 - **Modals**: `.modal__backdrop` no longer blurs what is behind it (`backdrop-filter` removed, the 75 % black scrim stays). The blur flashed for ~0.1 s when a modal opened and again when the pointer moved quickly between two buttons of the modal (Chromium drops a backdrop-filter when siblings are composited by their own animation/transition); it was never steady anyway.
 

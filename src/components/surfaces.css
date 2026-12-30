@@ -30,7 +30,7 @@
 }
 
 .card {
-    @apply edged mb-4 rounded-lg bevel border bg-surface p-5 text-fg shadow-raised;
+    @apply k-edged mb-4 rounded-lg bevel border bg-surface p-5 text-fg shadow-raised;
 }
 
 .card--flush {
@@ -52,7 +52,8 @@
 }
 
 .page-title {
-    @apply font-title text-4xl mb-2 mt-0 leading-tight text-balance;
+    @apply font-title text-4xl mb-2 mt-0 text-balance;
+    line-height: 1.25;
 }
 
 .page-subtitle {
@@ -60,7 +61,7 @@
 }
 
 .eyebrow {
-    @apply block text-xs font-semibold uppercase tracking-widest text-muted mb-1;
+    @apply k-eyebrow;
 }
 
 .stat {
@@ -68,11 +69,12 @@
 }
 
 .stat__label {
-    @apply eyebrow mb-0;
+    @apply k-eyebrow mb-0;
 }
 
 .stat__value {
-    @apply font-title text-4xl leading-tight text-fg mb-0;
+    @apply font-title text-4xl text-fg mb-0;
+    line-height: 1.25;
 }
 
 .stat__value--warning {
@@ -117,7 +119,7 @@
 }
 
 .bot-card__avatar:focus-visible {
-    @apply outline outline-2 outline-offset-2 outline-primary;
+    @apply outline-2 outline-offset-2 outline-primary;
 }
 
 .bot-card__body {
@@ -134,7 +136,8 @@
 
 /* ── Tags ─────────────────────────────────────────────────────────── */
 .tag {
-    @apply edged bevel inline-flex items-center gap-1 h-6 px-2.5 rounded-sm text-xs font-semibold uppercase tracking-wider leading-none whitespace-nowrap;
+    @apply k-edged bevel inline-flex items-center gap-1 h-6 px-2.5 rounded-sm text-xs font-semibold uppercase tracking-wider whitespace-nowrap;
+    line-height: 1;
     @apply bg-surface-hover text-fg border;
 }
 

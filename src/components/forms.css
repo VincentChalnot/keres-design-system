@@ -30,7 +30,7 @@
 .input, .textarea, .select {
     @apply block w-full rounded-md bevel border border-line bg-surface px-3.5 py-2 text-base text-fg;
     @apply placeholder:text-subtle transition-colors duration-150;
-    @apply hover:border-line-hi focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30;
+    @apply hover:border-line-hi focus:border-primary focus:outline-hidden focus:ring-2 focus:ring-primary/30;
 }
 
 .input {

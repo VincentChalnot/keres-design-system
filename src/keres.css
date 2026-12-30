@@ -1,14 +1,19 @@
 /*
- * Keres design system — entry point.
- * Consumers either compile this file with their own Tailwind (so utilities are
- * generated from their templates) or use the precompiled dist/keres.css.
- * (@import must precede every other rule, hence the one-line tw/*.css files
- * that carry the @tailwind layers in the right order.)
+ * Keres design system — entry point (Tailwind 4).
+ * Consumers either import this file in their own Tailwind entry and declare their templates with `@source`
+ * (utilities are generated from them), or use the precompiled dist/keres.css.
+ *
+ * Nothing is in a cascade layer, on purpose: Tailwind is imported file by file, without `layer(…)`. Components and
+ * utilities compete by specificity then order, as they always did (`.card p` beats `mb-0`), and a consumer's own
+ * unlayered CSS (an icon font, for example) does not override the components wholesale.
+ *
+ * `source(none)`: this file scans nothing by itself, each consumer lists its own sources.
  */
 @import "./tokens.css";
-@import "./tw/base.css";
+@import "tailwindcss/theme.css";
+@import "./theme.css";
+@import "tailwindcss/preflight.css";
 @import "./base.css";
-@import "./tw/components.css";
 @import "./components/buttons.css";
 @import "./components/forms.css";
 @import "./components/surfaces.css";
@@ -19,6 +24,6 @@
 @import "./components/game.css";
 @import "./components/admin.css";
 @import "./components/tutorial.css";
-@import "./tw/utilities.css";
+@import "tailwindcss/utilities.css" source(none);
 @import "./utilities.css";
 @import "./print.css";

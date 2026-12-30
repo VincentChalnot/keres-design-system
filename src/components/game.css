@@ -198,7 +198,8 @@
 
 /* Maker's mark under the board (wide arrangement only). */
 .game-board__brand {
-    @apply hidden items-center gap-2.5 h-7 mt-2 font-title text-2xl leading-none text-soft/75;
+    @apply hidden items-center gap-2.5 h-7 mt-2 font-title text-2xl text-soft/75;
+    line-height: 1;
     width: min(60%, 24rem);
 }
 
@@ -231,7 +232,7 @@
 
 /* ── Evaluation bar: black on top, white at the bottom; `.is-flipped` mirrors it with the board ── */
 .eval-bar {
-    @apply relative shrink-0 w-7 overflow-hidden rounded-sm border border-[rgb(128_128_128/0.6)];
+    @apply relative shrink-0 w-7 overflow-hidden rounded-sm bevel border border-[rgb(128_128_128/0.6)];
     background: rgb(var(--k-eval-black));
     color-scheme: only light; /* fixed black/white colours: browsers' forced dark modes must not invert them */
 }
@@ -252,7 +253,8 @@
 }
 
 .eval-bar__label {
-    @apply absolute inset-x-0 select-none py-1 text-center text-[0.65rem] font-bold leading-none;
+    @apply absolute inset-x-0 select-none py-1 text-center text-[0.65rem] font-bold;
+    line-height: 1;
 }
 
 .eval-bar__label.is-white-ahead {
@@ -284,7 +286,7 @@
 /* ── Evaluation graph: the verdict after every ply, White's share painted white (platform: views/EvalGraph.ts) ── */
 .eval-graph {
     grid-area: graph;
-    @apply h-24 min-w-0 cursor-pointer overflow-hidden rounded-game border border-[rgb(128_128_128/0.6)];
+    @apply h-24 min-w-0 cursor-pointer overflow-hidden rounded-game bevel border border-[rgb(128_128_128/0.6)];
     background: rgb(var(--k-eval-black));
     color-scheme: only light;
 }
@@ -392,7 +394,8 @@
 }
 
 .player-card__who {
-    @apply flex min-w-0 flex-col leading-tight;
+    @apply flex min-w-0 flex-col;
+    line-height: 1.25;
 }
 
 @container game (min-width: 94rem) {
@@ -638,7 +641,7 @@ a.player-card__name:hover {
 }
 
 .icon-button:focus-visible, .game-button:focus-visible, .move-list__move:focus-visible {
-    @apply outline outline-2 outline-turn;
+    @apply outline-2 outline-turn;
     outline-offset: 1px;
 }
 
@@ -697,7 +700,8 @@ a.player-card__name:hover {
 }
 
 .board-settings__hint, .board-settings__status {
-    @apply text-[0.8rem] leading-snug text-fg/60;
+    @apply text-[0.8rem] text-fg/60;
+    line-height: 1.375;
 }
 
 .board-settings__status:empty {
@@ -724,7 +728,7 @@ a.player-card__name:hover {
 }
 
 .segmented__option:focus-visible {
-    @apply outline outline-2 outline-offset-2 outline-turn;
+    @apply outline-2 outline-offset-2 outline-turn;
 }
 
 /* A checkbox drawn as an on/off switch (role="switch"). */
@@ -733,7 +737,7 @@ a.player-card__name:hover {
 }
 
 .switch-row input, input.switch {
-    @apply relative m-0 h-[1.2rem] w-[2.2rem] shrink-0 cursor-pointer appearance-none rounded-2xl transition-colors duration-150;
+    @apply relative m-0 h-[1.2rem] w-[2.2rem] shrink-0 cursor-pointer appearance-none rounded-2xl bevel transition-colors duration-150;
     background: rgb(var(--k-track));
 }
 
@@ -751,7 +755,7 @@ a.player-card__name:hover {
 }
 
 .switch-row input:focus-visible, input.switch:focus-visible {
-    @apply outline outline-2 outline-offset-2 outline-turn;
+    @apply outline-2 outline-offset-2 outline-turn;
 }
 
 /* ── Move list: one row per full move, each half-move a button ────────── */
@@ -840,7 +844,8 @@ a.player-card__name:hover {
 }
 
 .piece-info__body {
-    @apply flex min-h-0 flex-auto items-start gap-3 text-[0.85rem] leading-snug;
+    @apply flex min-h-0 flex-auto items-start gap-3 text-[0.85rem];
+    line-height: 1.375;
 }
 
 @container game (min-width: 94rem) {
@@ -911,7 +916,7 @@ a.player-card__name:hover {
 }
 
 .feedback-banner:focus-visible {
-    @apply outline outline-2 outline-offset-2 outline-turn;
+    @apply outline-2 outline-offset-2 outline-turn;
 }
 
 .feedback-banner__avatar {
@@ -924,7 +929,8 @@ a.player-card__name:hover {
 }
 
 .feedback-banner__title {
-    @apply font-title text-[1.3rem] leading-tight text-soft;
+    @apply font-title text-[1.3rem] text-soft;
+    line-height: 1.25;
 }
 
 .feedback-banner__subtitle {

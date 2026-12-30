@@ -6,7 +6,7 @@
  * `bg-primary/20` and plain CSS can use `rgb(var(--k-primary) / .2)`) and DERIVED
  * colours computed from them in CSS (shades, surfaces, text, borders): see README.
  * Components never hard-code a colour: they use these tokens (through the
- * Tailwind names declared in tailwind.preset.js).
+ * Tailwind names declared in theme.css).
  */
 :root {
     /* ══ Base colours: the ONLY definitions. Space-separated RGB triplets, so Tailwind opacity

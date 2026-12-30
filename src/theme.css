@@ -1,0 +1,132 @@
+/*
+ * Tailwind 4 theme: maps the tokens of tokens.css to Tailwind names (`bg-surface`, `font-title`, `z-modal`…).
+ * Every value points at a `--k-*` variable, so changing a token re-themes both apps. No raw colours here.
+ *
+ * `inline`: the utilities use the `--k-*` variable itself, so a scoped override of a base token still applies
+ * (see README, "Token model"). An alpha (`bg-primary/20`) becomes a `color-mix()`, whatever the kind of token.
+ */
+@plugin "@tailwindcss/typography";
+
+@theme inline {
+    /* ── Colours. Base tokens are RGB triplets, derived ones full CSS colours. ── */
+    --color-canvas: rgb(var(--k-canvas));
+    --color-sunken: var(--k-sunken);
+    --color-inactive: var(--k-inactive);
+    --color-surface: var(--k-surface);
+    --color-surface-hover: var(--k-surface-hover);
+    --color-line: var(--k-line);
+    --color-line-hi: var(--k-line-hi);
+    --color-line-lo: var(--k-line-lo);
+    --color-edge: var(--k-edge);
+    --color-fg: rgb(var(--k-fg));
+    --color-soft: rgb(var(--k-soft));
+    --color-muted: var(--k-muted);
+    --color-subtle: var(--k-subtle);
+    --color-ink: rgb(var(--k-ink));
+    --color-primary: rgb(var(--k-primary));
+    --color-primary-hover: var(--k-primary-hover);
+    --color-primary-hi: var(--k-primary-hi);
+    --color-primary-lo: var(--k-primary-lo);
+    --color-secondary: rgb(var(--k-secondary));
+    --color-secondary-hover: var(--k-secondary-hover);
+    --color-secondary-hi: var(--k-secondary-hi);
+    --color-secondary-lo: var(--k-secondary-lo);
+    --color-brand: var(--k-brand);
+    --color-success: rgb(var(--k-success));
+    --color-danger: rgb(var(--k-danger));
+    --color-danger-text: var(--k-danger-text);
+    --color-warning: rgb(var(--k-warning));
+    --color-info: rgb(var(--k-info));
+    --color-turn: rgb(var(--k-turn));
+    --color-turn-text: var(--k-turn-text);
+    --color-panel: var(--k-panel);
+    --color-popover: var(--k-popover);
+    --color-tile-dark: rgb(var(--k-tile-dark));
+    --color-tile-light: rgb(var(--k-tile-light));
+    --color-tile-stroke: rgb(var(--k-tile-stroke));
+    --color-piece-light: rgb(var(--k-piece-light));
+    --color-piece-dark: rgb(var(--k-piece-dark));
+    /* Legacy aliases (bg-keres-primary …). */
+    --color-keres-primary: rgb(var(--k-primary));
+    --color-keres-secondary: rgb(var(--k-soft));
+    --color-keres-light: rgb(var(--k-fg));
+    --color-keres-dark: var(--k-brand);
+    --color-keres-bg: rgb(var(--k-canvas));
+    --color-keres-surface: var(--k-surface);
+
+    /* ── Typography ── */
+    --font-sans: var(--k-font-body);
+    --font-body: var(--k-font-body);
+    --font-display: var(--k-font-display);
+    --font-title: var(--k-font-title);
+    --font-mono: var(--k-font-mono);
+    /* Legacy aliases. */
+    --font-carolingia: var(--k-font-display);
+    --font-roman: var(--k-font-title);
+
+    --text-h1: 6rem;
+    --text-h1--line-height: 1.1;
+    --text-h1-lg: 8rem;
+    --text-h1-lg--line-height: 1.1;
+    --text-h2: 3rem;
+    --text-h2--line-height: 1.1;
+    --text-h3: 2rem;
+    --text-h3--line-height: 1.1;
+    --text-h4: 1.5rem;
+    --text-h4--line-height: 1.1;
+    --text-h5: 1.2rem;
+    --text-h5--line-height: 1.1;
+    /* Legacy alias. */
+    --text-h1-sm: 8rem;
+    --text-h1-sm--line-height: 1.1;
+
+    /* Tailwind 4 made these line heights unitless, so a child with another font size inherits another line height.
+       Keep the fixed ones of Tailwind 3. */
+    --text-xs--line-height: 1rem;
+    --text-sm--line-height: 1.25rem;
+    --text-base--line-height: 1.5rem;
+    --text-lg--line-height: 1.75rem;
+    --text-xl--line-height: 1.75rem;
+    --text-2xl--line-height: 2rem;
+    --text-3xl--line-height: 2.25rem;
+    --text-4xl--line-height: 2.5rem;
+
+    /* ── Shape & elevation ── */
+    --radius-sm: var(--k-radius-sm);
+    --radius-game: var(--k-radius-game);
+    --radius-md: var(--k-radius-md);
+    --radius-lg: var(--k-radius-lg);
+    --radius-rounded: 9999px;
+
+    --shadow-raised: var(--k-shadow-raised);
+    --shadow-modal: var(--k-shadow-modal);
+    --shadow-cta: var(--k-shadow-cta);
+
+    /* ── Layout ── */
+    --max-width-container: var(--k-container);
+    --max-width-section: var(--k-container-narrow);
+    --max-width-hero: var(--k-hero-measure);
+    --spacing-navbar: var(--k-navbar-h);
+    --z-index-navbar: 100;
+    --z-index-dropdown: 200;
+    --z-index-modal: 1000;
+    --z-index-lightbox: 9000;
+
+    /* ── Motion ── */
+    --animate-pop: k-pop 0.2s ease;
+    --animate-indeterminate: k-indeterminate 1.4s ease-in-out infinite;
+
+    @keyframes k-pop {
+        from { opacity: 0; transform: scale(0.96); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes k-indeterminate {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(250%); }
+    }
+}
+
+/* `hover:` also applies on touch screens, like the `:hover` rules of the components
+   (Tailwind 4 restricts it to devices that can hover). */
+@custom-variant hover (&:hover);
