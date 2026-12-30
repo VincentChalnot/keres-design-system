@@ -13,8 +13,8 @@ copy of the package's `styleguide/fonts` and `styleguide/images` at the root of 
 
 ## With Tailwind
 
-For an app that writes utilities in its own templates. `tailwindcss` 4 and `@tailwindcss/typography` are (optional) peer
-dependencies: add them, plus `@tailwindcss/vite`, `@tailwindcss/postcss` or `@tailwindcss/cli`.
+For an app that writes utilities in its own templates. `tailwindcss` 4 and `@tailwindcss/typography` are **required** here
+(npm marks them optional only for sites that take the compiled sheet): add them, plus `@tailwindcss/vite`, `@tailwindcss/postcss` or `@tailwindcss/cli`.
 
 ```css
 /* your entry CSS */

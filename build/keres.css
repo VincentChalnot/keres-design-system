@@ -7,7 +7,6 @@
 /* What the style guide's own markup uses. */
 @source "../styleguide/**/*.html";
 @source "../styleguide/**/*.js";
-@source "../src/**/*.css";
 
 /* Common utilities for the pages of a site that links the compiled sheet (documented in the README). */
 @source inline("flex-1 hidden sr-only uppercase font-{body,display,title}");

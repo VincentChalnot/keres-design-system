@@ -2,7 +2,8 @@
 
 ## Unreleased
 **Breaking: Tailwind 4** (was 3.4). No class was renamed and nothing should look different. To upgrade:
-- Install `tailwindcss` 4 with `@tailwindcss/vite`, `@tailwindcss/postcss` or `@tailwindcss/cli`; remove `autoprefixer` and
+- Install `tailwindcss` 4 and `@tailwindcss/typography`, with `@tailwindcss/vite`, `@tailwindcss/postcss` or
+  `@tailwindcss/cli`, **in the same `npm install`** as this package (npm refuses it next to Tailwind 3); remove `autoprefixer` and
   `postcss-import`.
 - **Removed**: `tailwind.preset.js` (and the package's `.` / `./tailwind.preset` JS exports). The theme is now CSS
   (`src/theme.css`), loaded by `keres.css`. Delete `tailwind.config.js`; declare your templates with `@source` next to the
