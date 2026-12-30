@@ -15,7 +15,7 @@
 }
 
 .tutorial-slide__figure {
-    @apply block h-auto w-full max-w-[44rem] rounded-md;
+    @apply block h-auto w-full max-w-[44rem] rounded-md bevel;
 }
 
 .tutorial-progress {

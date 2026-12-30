@@ -120,7 +120,8 @@
 }
 
 .announcements__body {
-    @apply m-0 text-[0.9rem] leading-snug text-fg/80 overflow-wrap-anywhere;
+    @apply m-0 text-[0.9rem] text-fg/80 overflow-wrap-anywhere;
+    line-height: 1.375;
 }
 
 .announcements__more[open] > .announcements__list > .announcements__item:first-child {

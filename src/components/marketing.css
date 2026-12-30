@@ -41,7 +41,7 @@
 }
 
 .section__img img {
-    @apply block w-full h-auto rounded-2xl;
+    @apply block w-full h-auto rounded-2xl bevel;
 }
 
 .section__img .btn {
@@ -183,7 +183,8 @@
 }
 
 .lightbox__close {
-    @apply fixed top-4 right-5 z-[9001] bg-transparent border-0 text-fg text-[2.5rem] leading-none cursor-pointer opacity-70 hover:opacity-100 transition-opacity;
+    @apply fixed top-4 right-5 z-[9001] bg-transparent border-0 text-fg text-[2.5rem] cursor-pointer opacity-70 hover:opacity-100 transition-opacity;
+    line-height: 1;
 }
 
 /* ── Error pages (403 / 404 / 500 …) ─────────────────────────────────── */
@@ -196,7 +197,8 @@
 }
 
 .error-page__code {
-    @apply font-title text-[5rem] leading-none text-primary mb-[0.2em];
+    @apply font-title text-[5rem] text-primary mb-[0.2em];
+    line-height: 1;
 }
 
 .error-page__message {

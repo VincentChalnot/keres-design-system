@@ -1,11 +1,45 @@
-.text-balance {
-    text-wrap: balance;
+/*
+ * Utilities of the design system. `@utility` (not a plain class) so that `@apply` and variants (`md:tabular`) work.
+ * Tailwind sorts them with its own utilities.
+ */
+@utility bevel {
+    corner-shape: bevel;
 }
 
-.tabular {
+@utility tabular {
     font-variant-numeric: tabular-nums;
 }
 
-.overflow-wrap-anywhere {
+@utility overflow-wrap-anywhere {
     overflow-wrap: anywhere;
+}
+
+/* Mixins, for `@apply` in the components only: a component class cannot be applied in Tailwind 4.
+   In markup, use the component (`edged`, `eyebrow`). */
+@utility k-edged {
+    position: relative;
+    border-color: transparent;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: -1px;
+        pointer-events: none;
+        z-index: 1;
+        border: 1px solid transparent;
+        border-radius: inherit;
+        corner-shape: inherit;
+        opacity: var(--edge-opacity, 1);
+        background: linear-gradient(to bottom right,
+        var(--edge-hi, var(--k-line-hi)) 0%, var(--edge-hi, var(--k-line-hi)) 30%,
+        var(--edge-lo, var(--k-line-lo)) 70%, var(--edge-lo, var(--k-line-lo)) 100%) border-box;
+        -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+        mask-composite: exclude;
+    }
+}
+
+@utility k-eyebrow {
+    @apply block text-xs font-semibold uppercase tracking-widest text-muted mb-1;
 }

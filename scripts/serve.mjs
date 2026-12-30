@@ -7,8 +7,8 @@ import { fileURLToPath } from 'node:url';
 
 // Rebuild styleguide/keres.css whenever src/ (tokens.css included) changes, so edits show up on reload.
 const tailwind = spawn(process.execPath, [
-  fileURLToPath(new URL('../node_modules/tailwindcss/lib/cli.js', import.meta.url)),
-  '-c', 'tailwind.config.js', '-i', 'src/keres.css', '-o', 'styleguide/keres.css', '--watch=always',
+  fileURLToPath(new URL('../node_modules/@tailwindcss/cli/dist/index.mjs', import.meta.url)),
+  '-i', 'build/keres.css', '-o', 'styleguide/keres.css', '--watch=always',
 ], { stdio: 'inherit', cwd: fileURLToPath(new URL('..', import.meta.url)) });
 for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { tailwind.kill(); process.exit(); });
 process.on('exit', () => tailwind.kill());

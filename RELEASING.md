@@ -1,15 +1,17 @@
 # Releasing `@vchalnot/keres-design-system`
 
 1. Make sure `main` is clean, pushed, and `npm run build` passes. Add the user-visible changes to `CHANGELOG.md`
-   (create it on first use: one `## X.Y.Z - date` section, bullets for added / changed / removed classes; a removed or
+   (rename its `## Unreleased` section to `## X.Y.Z - date`; bullets for added / changed / removed classes; a removed or
    renamed class is a **breaking** change, so a minor bump while `0.x`).
 2. `npm version patch|minor|major` — bumps `package.json` + lock, commits and tags `vX.Y.Z`.
 3. `git push --follow-tags` — the tag triggers `.github/workflows/publish.yaml`: checks tag == `version`, skips if that
    version is already on npm, `npm ci`, build, `npm publish --access public --provenance` through npm Trusted Publishing
-   (OIDC, no token). Watch the run in the Actions tab.
+   (OIDC, no token). `npm publish` rebuilds `dist/` first (`prepack`): the tarball must list `dist/keres.css` and
+   `dist/keres.min.css`, which are not in git. Watch the run in the Actions tab.
 4. In the platform: `docker compose exec node npm install @vchalnot/keres-design-system@^X.Y.Z`, then
    `npm run build`, `npm run check:front`, `npm run type-check`; commit `package.json` + `package-lock.json`
    (copy new files of `styleguide/fonts` to `public/fonts` if the DS ships fonts).
+5. In a site that uses the compiled sheet: take `dist/keres.min.css` of the new version.
 
 ## If CI fails
 Nothing was published unless the last step succeeded. Fix the problem, then move the tag:

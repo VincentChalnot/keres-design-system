@@ -10,27 +10,7 @@
    light). Tint it with --edge-hi / --edge-lo (full colours: `rgb(var(--k-success))` or a derived token); fade it with
    --edge-opacity. Not for <input>s (no pseudo-elements): they use border-line. */
 .edged {
-    @apply relative;
-    border-color: transparent;
-}
-
-.edged::before {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    pointer-events: none;
-    z-index: 1;
-    border: 1px solid transparent;
-    border-radius: inherit;
-    corner-shape: inherit;
-    opacity: var(--edge-opacity, 1);
-    background: linear-gradient(to bottom right,
-    var(--edge-hi, var(--k-line-hi)) 0%, var(--edge-hi, var(--k-line-hi)) 30%,
-    var(--edge-lo, var(--k-line-lo)) 70%, var(--edge-lo, var(--k-line-lo)) 100%) border-box;
-    -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
+    @apply k-edged;
 }
 
 /* Default button: gold edge + icon, dark fill, white text. */
@@ -40,8 +20,9 @@
     --btn-gap: 0.9rem;
     --btn-py: 0.5rem;
     --btn-nudge: 0.08em; /* scales with the font size */
-    @apply edged bevel inline-flex items-center justify-start select-none cursor-pointer;
-    @apply min-h-11 px-4 rounded-md border bg-sunken text-white text-[0.95rem] font-medium uppercase tracking-[0.12em] leading-snug;
+    @apply k-edged bevel inline-flex items-center justify-start select-none cursor-pointer;
+    @apply min-h-11 px-4 rounded-md border bg-sunken text-white text-[0.95rem] font-medium uppercase tracking-[0.12em];
+    line-height: 1.375;
     gap: var(--btn-gap);
     /* Caps have no descenders, so the label looks high when centred by its line box: push it down by --btn-nudge. */
     padding-block: calc(var(--btn-py) + var(--btn-nudge)) calc(var(--btn-py) - var(--btn-nudge));
@@ -236,7 +217,8 @@
 }
 
 .btn--stack {
-    @apply flex-col justify-center min-h-0 leading-tight normal-case tracking-normal;
+    @apply flex-col justify-center min-h-0 normal-case tracking-normal;
+    line-height: 1.25;
     --btn-gap: 0.125rem;
     min-width: 7.5rem;
 }
