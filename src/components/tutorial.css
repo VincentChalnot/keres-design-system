@@ -10,36 +10,34 @@
  *   .tutorial-caption        the sentence of the current step, above the board
  *   .tutorial-message        the "try again" line, under the board
  */
-@layer components {
-    .tutorial-slide {
-        @apply flex flex-col items-center gap-4 text-center;
-    }
+.tutorial-slide {
+    @apply flex flex-col items-center gap-4 text-center;
+}
 
-    .tutorial-slide__figure {
-        @apply block h-auto w-full max-w-[44rem] rounded-md;
-    }
+.tutorial-slide__figure {
+    @apply block h-auto w-full max-w-[44rem] rounded-md;
+}
 
-    .tutorial-progress {
-        @apply mb-2 text-center text-sm text-muted;
-    }
+.tutorial-progress {
+    @apply mb-2 text-center text-sm text-muted;
+}
 
-    .tutorial-board {
-        --board-aspect: 1.2252;
-        --board-min-width: 320px;
-        --board-max-height: calc(100dvh - var(--k-navbar-h) - 9rem);
-        @apply mx-auto;
-        width: min(100%, max(var(--board-min-width), calc(var(--board-max-height) * var(--board-aspect))));
-    }
+.tutorial-board {
+    --board-aspect: 1.2252;
+    --board-min-width: 320px;
+    --board-max-height: calc(100dvh - var(--k-navbar-h) - 9rem);
+    @apply mx-auto;
+    width: min(100%, max(var(--board-min-width), calc(var(--board-max-height) * var(--board-aspect))));
+}
 
-    .tutorial-board svg {
-        @apply block h-auto w-full;
-    }
+.tutorial-board svg {
+    @apply block h-auto w-full;
+}
 
-    .tutorial-caption {
-        @apply mb-3 text-center font-title text-xl text-fg;
-    }
+.tutorial-caption {
+    @apply mb-3 text-center font-title text-xl text-fg;
+}
 
-    .tutorial-message {
-        @apply mt-3 min-h-[1.5rem] text-center text-sm text-warning;
-    }
+.tutorial-message {
+    @apply mt-3 min-h-[1.5rem] text-center text-sm text-warning;
 }
