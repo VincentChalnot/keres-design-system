@@ -10,7 +10,8 @@
    `dist/keres.min.css`, which are not in git. Watch the run in the Actions tab.
 4. In the platform: `docker compose exec node npm install @vchalnot/keres-design-system@^X.Y.Z`, then
    `npm run build`, `npm run check:front`, `npm run type-check`; commit `package.json` + `package-lock.json`
-   (copy new files of `styleguide/fonts` to `public/fonts` if the DS ships fonts).
+   (when a major version of Tailwind changes, install it in the same command, see the changelog;
+   copy new files of `styleguide/fonts` to `public/fonts` if the DS ships fonts).
 5. In a site that uses the compiled sheet: take `dist/keres.min.css` of the new version.
 
 ## If CI fails
