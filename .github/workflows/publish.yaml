@@ -16,15 +16,12 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: '24'
+          node-version: '26' # its npm (>= 11.5.1) supports trusted publishing
           registry-url: https://registry.npmjs.org
-
-      - name: Trusted publishing needs npm >= 11.5.1
-        run: npm install -g npm@latest
 
       - name: The tag must match package.json
         run: |
@@ -43,7 +40,7 @@ jobs:
         if: steps.published.outputs.exists != 'true'
         run: npm run build
 
-      - name: Package contents
+      - name: Package contents (dist/ must be in it, prepack builds it)
         if: steps.published.outputs.exists != 'true'
         run: npm pack --dry-run
 
