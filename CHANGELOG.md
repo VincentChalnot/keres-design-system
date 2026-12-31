@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.9.0 - 2026-12-31
 **Breaking: Tailwind 4** (was 3.4). No class was renamed and nothing should look different. To upgrade:
 - Install `tailwindcss` 4 and `@tailwindcss/typography`, with `@tailwindcss/vite`, `@tailwindcss/postcss` or
   `@tailwindcss/cli`, **in the same `npm install`** as this package (npm refuses it next to Tailwind 3); remove `autoprefixer` and
@@ -23,7 +23,7 @@ Changed
 - `tailwindcss` and `@tailwindcss/typography` are optional peer dependencies.
 - Kept from Tailwind 3: fixed line heights of `text-xs` … `text-4xl`, `hover:` on touch screens, pointer cursor on buttons.
 - Safari: the text of date fields is vertically centred (Tailwind 4 reset).
-- Built and published with Node 26.
+- Built and published with Node 26; a new version on `main` is published and tagged automatically.
 
 ## 0.8.2 - 2026-10-25
 - **Modals**: `.modal__backdrop` no longer blurs what is behind it (`backdrop-filter` removed, the 75 % black scrim stays). The blur flashed for ~0.1 s when a modal opened and again when the pointer moved quickly between two buttons of the modal (Chromium drops a backdrop-filter when siblings are composited by their own animation/transition); it was never steady anyway.

@@ -1,48 +1,87 @@
 name: Publish to npm
 
-# Runs when a version tag is pushed (`npm version patch|minor|major && git push --follow-tags`, see RELEASING.md).
-# Uses npm Trusted Publishing (OIDC): no NPM_TOKEN. Configure the package on npmjs.com
-# (Settings > Trusted Publisher > GitHub Actions: this repository, workflow file publish.yaml, no environment).
+# Every push to main: if the version in package.json is not on npm yet, build it, publish it, then tag the commit.
+# A push that does not change the version publishes nothing. See RELEASING.md.
+# Uses npm Trusted Publishing (OIDC): no NPM_TOKEN. The package is bound on npmjs.com to this repository and to this
+# file name (publish.yaml), so do not rename it.
 on:
   push:
-    tags:
-      - 'v*'
+    branches:
+      - main
+  workflow_dispatch: ~
 
 permissions:
   contents: read
-  id-token: write # OIDC token for npm trusted publishing + provenance
+
+# One release at a time, never cut short.
+concurrency:
+  group: publish
+  cancel-in-progress: false
 
 jobs:
   publish:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # OIDC token for npm trusted publishing + provenance
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v7
         with:
           node-version: '26' # its npm (>= 11.5.1) supports trusted publishing
           registry-url: https://registry.npmjs.org
 
-      - name: The tag must match package.json
-        run: |
-          [ "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME != package.json version"; exit 1; }
-
-      - name: Already on npm? Then there is nothing to do (a published version can never be reused)
-        id: published
-        run: |
-          v="$(node -p "require('./package.json').version")"
-          if npm view "$(node -p "require('./package.json').name")@$v" version >/dev/null 2>&1; then echo "exists=true" >> "$GITHUB_OUTPUT"; echo "::notice::$v is already published, skipping"; else echo "exists=false" >> "$GITHUB_OUTPUT"; fi
-
-      - if: steps.published.outputs.exists != 'true'
-        run: npm ci
+      - run: npm ci
 
       - name: The style sheet must build
-        if: steps.published.outputs.exists != 'true'
         run: npm run build
 
       - name: Package contents (dist/ must be in it, prepack builds it)
-        if: steps.published.outputs.exists != 'true'
         run: npm pack --dry-run
 
-      - if: steps.published.outputs.exists != 'true'
+      # A published version can never be reused. Only a 404 means "new": any other registry error stops the job.
+      - name: Is this version new?
+        id: version
+        run: |
+          name="$(node -p "require('./package.json').name")"
+          version="$(node -p "require('./package.json').version")"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          status="$(curl -sS -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/${name/\//%2f}/$version")"
+          case "$status" in
+            200) echo "new=false" >> "$GITHUB_OUTPUT"; echo "::notice::$version is already on npm, nothing to publish" ;;
+            404) echo "new=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::npm registry answered $status"; exit 1 ;;
+          esac
+
+      - name: The changelog must describe it
+        if: steps.version.outputs.new == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: grep -qF "## $VERSION - " CHANGELOG.md || { echo "::error::CHANGELOG.md has no '## $VERSION - date' section"; exit 1; }
+
+      - if: steps.version.outputs.new == 'true'
         run: npm publish --provenance --access public
+
+  # Its own job, so that the one that runs npm packages never holds a token that can write to the repository.
+  tag:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Tag the published commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ needs.publish.outputs.version }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" >/dev/null 2>&1; then
+            echo "$TAG already exists"
+          else
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/$TAG" -f "sha=$GITHUB_SHA"
+          fi
