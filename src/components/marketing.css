@@ -1,41 +1,566 @@
 /*
  * Marketing / content blocks (website landing page, rules page, legal pages) and error pages.
  */
-/* ── Hero ─────────────────────────────────────────────────────────────── */
+/* ══ Landing page ═════════════════════════════════════════════════════════
+ * A landing page is a .hero followed by .band sections, one idea each:
+ *
+ *   <header class="hero">
+ *     <picture class="hero__media"> <source media="(max-width: 47.99rem)" …square crop> <img …wide crop> </picture>
+ *     <div class="container-page"><div class="hero__body">
+ *       <p class="kicker">…</p> <h1 class="hero__title">…</h1> <p class="lead">…</p>
+ *       <div class="cta-row"> .btn.btn--primary.btn--lg  .btn.btn--outline.btn--lg </div>
+ *       <p class="cta-hint">…</p>
+ *     </div></div>
+ *   </header>
+ *   <section class="band [band--line]"><div class="container-page"> .band__head, then one of the blocks below </div></section>
+ *
+ * Blocks: .facts (key figures), .combo (piece + piece = stack), .cols (three short points, --numbered for steps),
+ *         .split (text + picture), .banner (full-width picture with a sentence), .roster (labelled picture grid),
+ *         .points (list of proofs), .plate (picture with its caption), .closing (last call to action).
+ * Pictures are dark ("low key") renders: they fade into the canvas instead of sitting in a frame.
+ */
+
+/* ── Hero: the key visual on the right, the pitch on the left ─────────── */
 .hero {
-    @apply flex flex-col items-center text-center mb-8;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    overflow: hidden;
+    min-height: min(46rem, calc(100svh - var(--k-navbar-h)));
+    padding-block: clamp(3rem, 8vw, 6rem);
 }
 
-.hero .btn {
-    @apply shadow-cta;
+.hero__media {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: -1;
+    width: 62%;
+    /* The render melts into the page: no edge on the text side, none at the bottom. */
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 36%), linear-gradient(to top, transparent, #000 22%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 36%), linear-gradient(to top, transparent, #000 22%);
+    mask-composite: intersect;
 }
 
-.hero__content {
-    @apply max-w-hero px-8;
+.hero__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--hero-focus, 50% 50%); /* where the subject is in the picture */
 }
 
-.hero__baseline {
-    @apply font-title text-2xl mt-0 mb-5;
+.hero__body {
+    max-width: min(36rem, 50%);
 }
 
-.hero__img {
-    @apply -z-10 pointer-events-none flex items-center;
+.hero__title {
+    @apply font-title text-balance;
+    margin: 0 0 1.25rem;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.04;
 }
 
-.hero__img img {
-    @apply block w-full max-w-[1900px] min-h-[800px] object-cover;
-    margin: -130px 0 -200px;
+/* Calls to action side by side (one filled button at most), and the line of small print under them. */
+.cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
 }
 
-/* ── Two-column section (text + image) ───────────────────────────────── */
-.section-flex {
-    @apply flex gap-8 justify-between p-4 mx-auto max-w-section max-md:flex-col;
+.cta-hint {
+    margin: 1rem 0 0;
+    font-size: 0.9rem;
+    color: var(--k-muted);
 }
 
-.section-flex :is(h2, h3, h4, h5, h6) {
-    @apply mt-0;
+/* Tablets: a narrower picture, so the title never reaches the subject. */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+    .hero__media {
+        width: 56%;
+    }
+
+    .hero__body {
+        max-width: 47%;
+    }
 }
 
+/* Phones and small tablets: the picture first (square crop), the pitch under it. */
+@media (max-width: 47.99rem) {
+    .hero {
+        display: block;
+        min-height: 0;
+        padding-block: 0 3rem;
+    }
+
+    .hero__media {
+        position: relative;
+        inset: auto;
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        max-height: 62svh;
+        -webkit-mask-image: linear-gradient(to top, transparent, #000 30%);
+        mask-image: linear-gradient(to top, transparent, #000 30%);
+    }
+
+    .hero__body {
+        position: relative;
+        max-width: none;
+        margin-top: -3.5rem; /* the title starts on the faded part of the picture */
+    }
+
+    .cta-row .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ── Band: one section of the page, with its heading ───────────────────── */
+.band {
+    padding-block: clamp(4rem, 9vw, 7.5rem);
+}
+
+.band--line {
+    border-top: 1px solid var(--k-line);
+}
+
+.band--tight {
+    padding-block: clamp(2rem, 4vw, 3rem);
+}
+
+.band__head {
+    max-width: 44rem;
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.band__title {
+    @apply font-title text-balance;
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.08;
+}
+
+/* The line above a title: names the section. The only text set in gold. */
+.kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgb(var(--k-primary));
+}
+
+.kicker::before {
+    content: '';
+    flex: none;
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+}
+
+/* Opening paragraph(s) under a title: a <p>, or a <div> around the paragraphs of a Markdown body. */
+.lead {
+    max-width: var(--k-hero-measure);
+    margin: 0;
+    font-size: clamp(1.15rem, 1.5vw, 1.3rem);
+    line-height: 1.55;
+    color: var(--k-muted);
+}
+
+.lead > p {
+    margin: 0;
+}
+
+.lead > p + p {
+    margin-top: 1rem;
+}
+
+.kicker + .cols {
+    margin-top: 1.5rem;
+}
+
+.combo + .cols {
+    margin-top: clamp(3rem, 7vw, 5rem);
+}
+
+/* ── Facts: key figures between two hairlines (a <dl>, one <div> per figure: <dt> label, <dd> value) ── */
+.facts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    margin: 0;
+    border-block: 1px solid var(--k-line);
+}
+
+.facts__item {
+    display: flex;
+    flex-direction: column-reverse; /* the value is read first, the <dt> stays first in the markup */
+    justify-content: flex-end;
+    padding: 1.5rem 1rem;
+    text-align: center;
+}
+
+.facts__value {
+    @apply font-title;
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1.1;
+}
+
+.facts__label {
+    margin-top: 0.35rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--k-muted);
+}
+
+@media (min-width: 48rem) {
+    .facts {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .facts__item + .facts__item {
+        border-left: 1px solid var(--k-edge);
+    }
+}
+
+@media (max-width: 47.99rem) {
+    .facts__item:nth-child(n + 3) {
+        border-top: 1px solid var(--k-edge);
+    }
+
+    .facts__item:nth-child(even) {
+        border-left: 1px solid var(--k-edge);
+    }
+}
+
+/* ── Combo: piece + piece = stack (three <figure class="combo__term">, two <span class="combo__op">) ── */
+.combo {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1.15fr;
+    align-items: start;
+    gap: clamp(0.25rem, 2vw, 1.5rem);
+    max-width: 52rem;
+    margin: 0 auto;
+}
+
+.combo__term {
+    margin: 0;
+    text-align: center;
+}
+
+.combo__term img {
+    display: block;
+    width: 100%;
+    max-width: 13rem;
+    height: auto;
+    margin: 0 auto 0.75rem;
+}
+
+.combo__term figcaption {
+    font-size: 0.95rem;
+    line-height: 1.35;
+    color: var(--k-muted);
+}
+
+.combo__term strong {
+    display: block;
+    font-weight: 600;
+    color: rgb(var(--k-fg));
+}
+
+.combo__op {
+    @apply font-title;
+    align-self: center;
+    margin-bottom: 4.5rem; /* centred on the pictures, not on the captions */
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    line-height: 1;
+    color: rgb(var(--k-primary));
+}
+
+/* ── Cols: up to three short points side by side (.cols--numbered: steps I, II, III) ── */
+.cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+    gap: clamp(1.5rem, 4vw, 3rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: cols;
+}
+
+.cols__item {
+    margin: 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--k-line);
+    counter-increment: cols;
+}
+
+.cols__title {
+    @apply font-title;
+    margin: 0 0 0.5rem;
+    font-size: 1.6rem;
+    line-height: 1.15;
+}
+
+.cols__item p {
+    margin: 0;
+    color: var(--k-muted);
+}
+
+.cols--numbered .cols__title::before {
+    content: counter(cols, upper-roman);
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+    color: rgb(var(--k-primary));
+}
+
+/* ── Split: text beside a picture (.split--reverse: picture first) ─────── */
+.split {
+    display: grid;
+    align-items: center;
+    gap: clamp(2rem, 6vw, 5rem);
+}
+
+.split__body > :last-child {
+    margin-bottom: 0;
+}
+
+.split__body .btn {
+    margin-top: 1.5rem;
+}
+
+/* A list in the text (Markdown body): one fact per line, marked by a short gold rule. */
+.split__body ul {
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.split__body li {
+    position: relative;
+    margin: 0;
+    padding: 0.55rem 0 0.55rem 1.75rem;
+}
+
+.split__body li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.3rem;
+    width: 0.9rem;
+    height: 1px;
+    background: rgb(var(--k-primary));
+}
+
+@media (min-width: 56rem) {
+    .split {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    .split--reverse {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+
+    .split--reverse .split__media {
+        order: -1;
+    }
+
+    /* A portrait beside its text: a narrow picture column. */
+    .split--portrait {
+        grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+        align-items: start;
+    }
+}
+
+@media (max-width: 55.99rem) {
+    .split--portrait .split__media {
+        max-width: 11rem;
+    }
+}
+
+/* ── Plate: a picture and its caption. --frame: hairline and bevel, for screenshots. --fade: a render on black. ── */
+.plate {
+    margin: 0;
+}
+
+.plate img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.plate figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--k-muted); /* --k-subtle is under 4.5:1 on the canvas at this size */
+}
+
+.plate--frame img {
+    @apply rounded-lg bevel;
+    border: 1px solid var(--k-line);
+    box-shadow: var(--k-shadow-raised);
+}
+
+/* The black of a render is not exactly the canvas: its four edges fade out. */
+.plate--fade img {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+    mask-composite: intersect;
+}
+
+/* ── Banner: a full-width picture carrying one sentence ────────────────── */
+.banner {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: end;
+    min-height: clamp(24rem, 50vw, 40rem);
+    margin: 0;
+    overflow: hidden;
+}
+
+.banner img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--banner-focus, 50% 50%);
+}
+
+.banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    /* Dark at the top and bottom (the picture melts into the page) and under the sentence, bottom left. */
+    background:
+        linear-gradient(to bottom, rgb(var(--k-canvas)) 0%, rgb(var(--k-canvas) / 0) 20%, rgb(var(--k-canvas) / 0) 50%, rgb(var(--k-canvas) / 0.9) 86%, rgb(var(--k-canvas)) 100%),
+        radial-gradient(ellipse 75% 85% at 0% 100%, rgb(var(--k-canvas) / 0.92) 0%, rgb(var(--k-canvas) / 0.75) 45%, rgb(var(--k-canvas) / 0) 100%);
+}
+
+.banner__caption {
+    padding-block: 2.5rem;
+}
+
+.banner__quote {
+    @apply font-title text-balance;
+    max-width: 24ch;
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.75rem, 3.6vw, 3rem);
+    line-height: 1.1;
+}
+
+.banner .lead {
+    max-width: 44ch;
+    color: rgb(var(--k-fg));
+}
+
+/* ── Roster: a labelled row of pictures, one per piece ─────────────────── */
+.roster + .roster {
+    margin-top: clamp(2rem, 5vw, 3rem);
+}
+
+.roster__label {
+    margin: 0 0 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--k-line);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(var(--k-soft));
+}
+
+.roster__list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+@media (min-width: 40rem) {
+    .roster__list {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.roster__item {
+    margin: 0;
+    text-align: center;
+    font-size: 0.9rem;
+    line-height: 1.35;
+    color: var(--k-muted);
+}
+
+.roster__item img {
+    display: block;
+    width: 100%;
+    max-width: 9.5rem;
+    height: auto;
+    margin: 0 auto 0.5rem;
+}
+
+.roster__item strong {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: rgb(var(--k-fg));
+}
+
+/* ── Points: a list of proofs (a <dl>: <div class="points__item"> <dt> <dd>) ── */
+.points {
+    margin: 1.5rem 0 0;
+}
+
+.points__item {
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--k-edge);
+}
+
+.points__item:last-child {
+    border-bottom: 1px solid var(--k-edge);
+}
+
+.points dt {
+    font-weight: 600;
+}
+
+.points dd {
+    margin: 0.15rem 0 0;
+    font-size: 1rem;
+    color: var(--k-muted);
+}
+
+/* ── Closing: the last call to action ──────────────────────────────────── */
+.closing {
+    text-align: center;
+}
+
+.closing .band__title {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.closing .cta-row {
+    justify-content: center;
+}
+
+/* ── Picture column of a simple page (physical edition) ──────────────── */
 .section__img {
     @apply min-w-[30%] max-w-[30%] text-center max-md:max-w-full max-md:min-w-0;
 }
