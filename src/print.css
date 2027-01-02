@@ -28,7 +28,7 @@
         background-color: #b36b00 !important;
     }
 
-    nav, .navbar, .btn, .hero__img, .section__img, .game-container, .move-history, .no-print {
+    nav, .navbar, .btn, .hero__media, .banner, .section__img, .game-container, .move-history, .no-print {
         display: none !important;
     }
 

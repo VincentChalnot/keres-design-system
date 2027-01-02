@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.10.0 - 2027-01-02
+**Breaking for the website's home page only** (the platform uses none of these classes): the landing-page blocks are new.
+- **Removed**: `.hero__content`, `.hero__baseline`, `.hero__img` and `.section-flex`. `.section__img` stays (simple pages).
+- **`.hero`** is now the key visual beside the pitch: `.hero__media` (a `<picture>`, faded into the canvas; set
+  `--hero-focus` to the subject of the picture), `.hero__body`, `.hero__title`. Under 48rem the picture comes first.
+- **Added**: `.band` (`--line`, `--tight`, `.band__head`, `.band__title`), `.kicker`, `.lead`, `.cta-row`, `.cta-hint`,
+  `.facts`, `.combo`, `.cols` (`--numbered`), `.split` (`--reverse`, `--portrait`), `.plate` (`--frame`, `--fade`),
+  `.banner` (`--banner-focus`), `.roster`, `.points`, `.closing`. Markup of each in the style guide, "Landing page".
+- **Buttons**: the scratch texture is 512 × 384 instead of 800 × 600 (59 KB instead of 236 KB; it is drawn 256 px wide).
+  Same file name: copy `styleguide/images/scratches-texture-seamless-2011.webp` again to `/images/`.
+
 ## 0.9.0 - 2026-12-31
 **Breaking: Tailwind 4** (was 3.4). No class was renamed and nothing should look different. To upgrade:
 - Install `tailwindcss` 4 and `@tailwindcss/typography`, with `@tailwindcss/vite`, `@tailwindcss/postcss` or

@@ -80,7 +80,7 @@
     <b>Game</b>
     <a href="#game">Game screen</a><a href="/game.html">Game view lab ↗</a><a href="#pieces">Pieces &amp; rules</a>
     <b>Site</b>
-    <a href="#marketing">Hero &amp; sections</a><a href="#errors">Error page</a><a href="#footer">Footer</a><a href="#admin">Admin tools</a>
+    <a href="#marketing">Landing page</a><a href="#errors">Error page</a><a href="#footer">Footer</a><a href="#admin">Admin tools</a>
     <b>Compositions</b>
     <a href="#pages">Page layouts</a>
   </aside>
@@ -644,24 +644,137 @@
     </div>
 
     <!-- ═══════════════════════════ MARKETING ═══════════════════════════ -->
-    <h2 class="sg-h2" id="marketing">Hero &amp; sections</h2>
+    <h2 class="sg-h2" id="marketing">Landing page</h2>
+    <p class="sg-lede">A <span class="sg-code">hero</span>, then one <span class="sg-code">band</span> per idea. The object first: dark ("low key") renders that melt into the canvas, no framed photo. Gold is for the action and the hairline: one filled button per screen, and the <span class="sg-code">kicker</span> is the only gold text. Headings are full sentences in RomanSerif; the logo font never sets a title.</p>
+
+    <p class="sg-label">hero · kicker · hero__title · lead · cta-row · cta-hint (under 48rem: picture first, square crop)</p>
     <div class="sg-demo sg-demo--bare">
-      <div class="hero pt-6">
-        <h1 class="!mt-6 !text-6xl sm:!text-8xl">Keres</h1>
-        <div class="hero__content">
-          <p class="hero__baseline">A new abstract strategy game of stacking and tactics.</p>
-          <a href="#marketing" class="btn btn--primary btn--lg">Play now</a>
+      <header class="hero" style="--hero-focus: 50% 46%">
+        <picture class="hero__media">
+          <source media="(max-width: 47.99rem)" srcset="/images/home/hero-pile-portrait-640.webp" width="640" height="640">
+          <img src="/images/home/hero-pile-960.webp" width="960" height="640" alt="A Knight standing on a Rook: a stack of two engraved wooden discs.">
+        </picture>
+        <div class="container-page">
+          <div class="hero__body">
+            <p class="kicker">Abstract strategy game · two players</p>
+            <h1 class="hero__title">Stack your pieces, combine their moves.</h1>
+            <p class="lead">Keres is a game for two on a 9 × 9 board, with no luck and nothing hidden. Put one piece on another: the stack moves like either of them.</p>
+            <div class="cta-row"><a href="#marketing" class="btn btn--primary btn--lg">Play now</a><a href="#marketing" class="btn btn--outline btn--lg">Read the rules</a></div>
+            <p class="cta-hint">Free, in your browser, no account needed.</p>
+          </div>
         </div>
-      </div>
-      <div class="section-flex">
-        <div><h2>The concept</h2><p>Two armies, one board, and pieces that can carry each other. Stack, unstack and outmanoeuvre your opponent.</p><a class="btn btn--outline btn--sm" href="#marketing">Read the rules</a></div>
-        <div class="section__img"><a href="/images/Start.svg" class="lightbox-trigger" data-lightbox><img src="/images/Start.svg" alt="Starting position"></a></div>
-      </div>
-      <div class="section-flex">
-        <div class="section__img"><img src="/images/Knight.svg" alt="" style="background:rgb(var(--k-tile-light))"></div>
-        <div><h3>Collector's edition</h3><p class="mb-0">Lightbox: click the board image above to open it.</p></div>
-      </div>
+      </header>
     </div>
+
+    <p class="sg-label">facts (a &lt;dl&gt;: the value is shown first, the &lt;dt&gt; stays first in the markup)</p>
+    <div class="sg-demo sg-demo--bare">
+      <section class="band band--tight"><div class="container-page">
+        <dl class="facts">
+          <div class="facts__item"><dt class="facts__label">players</dt><dd class="facts__value">2</dd></div>
+          <div class="facts__item"><dt class="facts__label">squares</dt><dd class="facts__value">9 × 9</dd></div>
+          <div class="facts__item"><dt class="facts__label">types of pieces</dt><dd class="facts__value">8</dd></div>
+          <div class="facts__item"><dt class="facts__label">minutes a game</dt><dd class="facts__value">30 to 50</dd></div>
+        </dl>
+      </div></section>
+    </div>
+
+    <p class="sg-label">band · band__head · band__title · combo · cols cols--numbered</p>
+    <div class="sg-demo sg-demo--bare">
+      <section class="band"><div class="container-page">
+        <div class="band__head">
+          <p class="kicker">The idea</p>
+          <h2 class="band__title">Two pieces, one stack.</h2>
+          <p class="lead">Any piece except the King can climb onto a friendly piece. The stack then moves like either of the two.</p>
+        </div>
+        <div class="combo">
+          <figure class="combo__term"><img src="/images/home/pion-tour-300.webp" width="300" height="250" alt="A wooden disc engraved with a rook"><figcaption><strong>The Rook</strong>in a straight line</figcaption></figure>
+          <span class="combo__op" aria-hidden="true">+</span>
+          <figure class="combo__term"><img src="/images/home/pion-cavalier-300.webp" width="300" height="250" alt="A wooden disc engraved with a horse's head"><figcaption><strong>The Knight</strong>in an L, over other pieces</figcaption></figure>
+          <span class="combo__op" aria-hidden="true">=</span>
+          <figure class="combo__term"><img src="/images/home/pile-cavalier-tour-300.webp" width="300" height="310" alt="The Knight's disc standing on the Rook's"><figcaption><strong>The stack</strong>either one, your choice every move</figcaption></figure>
+        </div>
+        <ol class="cols cols--numbered">
+          <li class="cols__item"><h3 class="cols__title">Stack</h3><p>A piece ends its move on a friendly piece. Two pieces at most, never the King.</p></li>
+          <li class="cols__item"><h3 class="cols__title">Combine</h3><p>The stack moves like either of its two pieces.</p></li>
+          <li class="cols__item"><h3 class="cols__title">Split</h3><p>The top piece leaves alone, using its own move.</p></li>
+        </ol>
+      </div></section>
+    </div>
+
+    <p class="sg-label">banner · banner__caption · banner__quote (set --banner-focus to the subject of the picture)</p>
+    <div class="sg-demo sg-demo--bare">
+      <figure class="banner" style="--banner-focus: 45% 38%">
+        <img src="/images/home/duel-960.webp" width="960" height="540" alt="A light stack, Knight on Rook, faces a dark Bishop and a dark Knight.">
+        <figcaption class="container-page banner__caption">
+          <p class="banner__quote">Stacking brings power and takes a risk.</p>
+          <p class="lead">If a stack is taken, both of its pieces are lost.</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <p class="sg-label">split · split__body (with a list) · split__media · roster</p>
+    <div class="sg-demo sg-demo--bare">
+      <section class="band"><div class="container-page split">
+        <div class="split__body">
+          <p class="kicker">Coming from chess</p>
+          <h2 class="band__title">You already know half the pieces.</h2>
+          <p>King, Rook, Bishop and Knight move as they do in chess. What changes:</p>
+          <ul><li>No check, no checkmate: you take the King.</li><li>No castling, no en passant.</li></ul>
+          <a href="#marketing" class="btn btn--outline">Read the rules</a>
+        </div>
+        <div class="split__media">
+          <div class="roster">
+            <p class="roster__label">As in chess</p>
+            <ul class="roster__list">
+              <li class="roster__item"><img src="/images/home/pion-roi-300.webp" width="300" height="250" alt=""><strong>King</strong>1 square in any direction</li>
+              <li class="roster__item"><img src="/images/home/pion-tour-300.webp" width="300" height="250" alt=""><strong>Rook</strong>any distance in a straight line</li>
+              <li class="roster__item"><img src="/images/home/pion-fou-300.webp" width="300" height="250" alt=""><strong>Bishop</strong>any distance diagonally</li>
+              <li class="roster__item"><img src="/images/home/pion-cavalier-300.webp" width="300" height="250" alt=""><strong>Knight</strong>in an L, over other pieces</li>
+            </ul>
+          </div>
+        </div>
+      </div></section>
+    </div>
+
+    <p class="sg-label">band--line · split--reverse · points · plate plate--fade (a render) · plate--frame is for screenshots and photos</p>
+    <div class="sg-demo sg-demo--bare">
+      <section class="band band--line"><div class="container-page split split--reverse">
+        <div class="split__body">
+          <p class="kicker">The object</p>
+          <h2 class="band__title">Made to sit on a table.</h2>
+          <p class="lead">Forty wooden discs of one shape: only the engraving changes.</p>
+          <dl class="points">
+            <div class="points__item"><dt>No account needed</dt><dd>A game against the computer in one click.</dd></div>
+            <div class="points__item"><dt>Ten computer levels</dt><dd>With a free account, from the first level to the tenth.</dd></div>
+          </dl>
+          <a href="#marketing" class="btn btn--outline">Join the waitlist</a>
+        </div>
+        <figure class="split__media plate plate--fade">
+          <img src="/images/home/plateau-800.webp" width="800" height="500" alt="The wooden Keres board, its forty discs in the starting position.">
+          <figcaption>3D rendering of the intended edition.</figcaption>
+        </figure>
+      </div></section>
+    </div>
+
+    <p class="sg-label">cols (plain) · closing</p>
+    <div class="sg-demo sg-demo--bare">
+      <section class="band band--line"><div class="container-page">
+        <p class="kicker">Our commitments</p>
+        <ul class="cols">
+          <li class="cols__item"><h3 class="cols__title">Free</h3><p>Playing on the platform costs nothing.</p></li>
+          <li class="cols__item"><h3 class="cols__title">No third-party ads</h3><p>Your data is never sold.</p></li>
+          <li class="cols__item"><h3 class="cols__title">An open-source engine</h3><p>Published under the GPL-3.0 licence.</p></li>
+        </ul>
+      </div></section>
+      <section class="band band--line closing"><div class="container-page">
+        <h2 class="band__title">Your move.</h2>
+        <div class="cta-row"><a href="#marketing" class="btn btn--primary btn--lg">Play now</a></div>
+        <p class="cta-hint">Free, in your browser, no account needed.</p>
+      </div></section>
+    </div>
+
+    <p class="sg-label">lightbox (click the board)</p>
+    <div class="sg-demo"><div class="section__img"><a href="/images/Start.svg" class="lightbox-trigger" data-lightbox><img src="/images/Start.svg" alt="Starting position"></a></div></div>
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true"><button class="lightbox__close" id="lightbox-close" aria-label="Close">&times;</button><img class="lightbox__img" id="lightbox-img" src="" alt=""></div>
 
     <h3 class="sg-h3">Prose (legal pages, Markdown)</h3>
